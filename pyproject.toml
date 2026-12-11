@@ -98,6 +98,7 @@ minversion = "9.0"
 norecursedirs = [
     "build",
     "docs/_build",
+    "docs/exts",
     ".tox",
 ]
 doctest_plus = "enabled"
