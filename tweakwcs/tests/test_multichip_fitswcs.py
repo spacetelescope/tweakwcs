@@ -113,10 +113,12 @@ def test_multichip_fitswcs_alignment():
 
 @pytest.mark.parametrize(
     "wcsno, refscale, dra, ddec",
-    (
-        x
-        for x in product(
-            [0, 1], [((15, 25), (1.0005, 0.9993))], [0, 0.05, -0.05, 4, -4], [0, 0.05, -0.05, 4, -4]
+    list(
+        product(
+            [0, 1],
+            [((15, 25), (1.0005, 0.9993))],
+            [0, 0.05, -0.05, 4, -4],
+            [0, 0.05, -0.05, 4, -4]
         )
     ),
 )

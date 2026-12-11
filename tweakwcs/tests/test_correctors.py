@@ -181,7 +181,9 @@ def test_jwst_wcs_corr_are_being_combined(mock_st_wcs):
 
 
 def test_jwstgwcs_unsupported_wcs():
-    dummy_wcs = gwcs.wcs.WCS(Identity(2), "det", "world")
+    f1 = gwcs.coordinate_frames.Frame2D(name="det")
+    f2 = gwcs.coordinate_frames.Frame2D(name="world")
+    dummy_wcs = gwcs.wcs.WCS(Identity(2), f1, f2)
     with pytest.raises(ValueError):
         JWSTWCSCorrector(dummy_wcs, {})
 

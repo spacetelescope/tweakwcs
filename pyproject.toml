@@ -41,6 +41,7 @@ test = [
     "coverage",
     "pytest>=9.0",
     "pytest-cov",
+    "pytest-doctestplus",
     "scipy",
 ]
 docs = [
@@ -97,10 +98,11 @@ minversion = "9.0"
 norecursedirs = [
     "build",
     "docs/_build",
+    "docs/exts",
     ".tox",
 ]
 doctest_plus = "enabled"
-addopts = ["--ignore=build"]
+addopts = ["--ignore=build", "--ignore=tweakwcs/tpwcs.py"]
 
 [tool.coverage.run]
 omit = [

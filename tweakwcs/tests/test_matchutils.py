@@ -42,7 +42,8 @@ def test_xy_2dhist():
 
 
 @pytest.mark.parametrize(
-    "shape, mask", (x for x in product([(3, 4), (7, 8), (3, 8)], [None, 0, 1]))
+    "shape, mask",
+    list(product([(3, 4), (7, 8), (3, 8)], [None, 0, 1])),
 )
 def test_find_peak_nodata_all_zeros(shape, mask):
     data = np.zeros(shape)
