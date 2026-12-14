@@ -18,6 +18,7 @@ from tweakwcs.imalign import (
     align_wcs,
     fit_wcs,
     max_overlap_pair,
+    _max_overlap_pair,
 )
 from tweakwcs.linearfit import build_fit_matrix
 
@@ -466,8 +467,15 @@ def test_multi_image_set(mock_fits_wcs):
 
 
 def test_max_overlap_pair():
-    assert max_overlap_pair([], True) == (None, None)
-    assert max_overlap_pair(["test"], True) == ("test", None)
+    assert _max_overlap_pair([], True) == (None, None, None)
+    assert _max_overlap_pair(["test"], True) == ("test", None, None)
+
+
+def test_max_overlap_pair_deprecated():
+    with pytest.warns(Warning):
+        assert max_overlap_pair([], True) == (None, None)
+    with pytest.warns(Warning):
+        assert max_overlap_pair(["test"], True) == ("test", None)
 
 
 def test_align_wcs_1im_no_ref(mock_fits_wcs):
