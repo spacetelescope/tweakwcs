@@ -5,8 +5,8 @@ Release Notes
 =============
 
 
-0.9.4 (26-October-2026)
-=======================
+0.9.4 (17-December-2026)
+========================
 
 - Made the handling of masked reference catalogs consistent between
   ``fit_wcs`` and ``align_wcs``, including when the reference catalog is given
